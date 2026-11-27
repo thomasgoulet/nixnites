@@ -35,6 +35,20 @@
     in
     {
       packages = {
+        nites =
+          let
+            dependencies = lib.makeBinPath [
+              pkgs.nh
+              pkgs.nix
+              inputs'.tack.packages.default
+            ];
+          in
+          pkgs.writers.writeNuBin "nites" (
+            ''$env.PATH = ($env.PATH | prepend ("${dependencies}" | split row ":"))''
+            + "\n"
+            + builtins.readFile ./packages/nites/main.nu
+          );
+
         helix = pkgs.symlinkJoin {
           name = "helix";
           paths = [ helix.package ];
