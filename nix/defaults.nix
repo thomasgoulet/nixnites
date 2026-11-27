@@ -22,7 +22,7 @@
       ];
 
       nixos =
-        { inputs', ... }:
+        { self', ... }:
         {
 
           system.stateVersion = "26.05";
@@ -50,7 +50,7 @@
           };
 
           programs.nh.enable = true;
-          environment.systemPackages = [ inputs'.tack.packages.default ];
+          environment.systemPackages = [ self'.packages.nites ];
 
         };
 
