@@ -147,7 +147,7 @@ $env.config = {
         }
     }
 
-    menus: [
+    menus: ((config default).menus ++ [
         {
             name: completion_menu
             only_buffer_difference: false
@@ -180,9 +180,9 @@ $env.config = {
                 description_text: blue
             }
         }
-    ]
+    ])
 
-    keybindings: [
+    keybindings: ((config default).keybindings ++ [
         # Default keybindings
         {
             name: help
@@ -225,7 +225,7 @@ $env.config = {
             mode: [emacs, vi_normal, vi_insert]
             event: { until: [ {edit: cutfromstart} ] }
         }
-    ]
+    ])
 }
 
 if not ($env.config.history.path | path dirname | path exists) {
